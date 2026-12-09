@@ -1,0 +1,51 @@
+.dateInput {
+  position: relative;
+  width: 100%;
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 16px;
+  background-color: var(--color-white);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: border-color var(--transition);
+}
+
+.input:hover {
+  border-color: var(--color-primary);
+}
+
+.invalid {
+  border-color: var(--color-error);
+}
+
+.placeholderShown {
+  color: var(--color-border-dark);
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  color: var(--color-border-dark);
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+}
+
+.dropdown > div {
+  box-shadow: var(--shadow-dropdown);
+}

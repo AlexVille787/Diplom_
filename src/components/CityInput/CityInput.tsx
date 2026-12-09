@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { KeyboardEvent } from 'react'
+import type { KeyboardEvent, ReactNode } from 'react'
 import { useClickOutside } from '../../hooks/useClickOutside'
 import type { City } from '../../types/api'
 import styles from './CityInput.module.css'
@@ -9,6 +9,8 @@ interface CityInputProps {
   onChange: (city: City | null) => void
   fetchCities: (query: string) => Promise<City[]>
   placeholder?: string
+  icon?: ReactNode
+  invalid?: boolean
   className?: string
 }
 
@@ -17,6 +19,8 @@ export function CityInput({
   onChange,
   fetchCities,
   placeholder,
+  icon,
+  invalid = false,
   className,
 }: CityInputProps) {
   const [query, setQuery] = useState(value?.name ?? '')
@@ -101,6 +105,14 @@ export function CityInput({
       .filter(Boolean)
       .join(' ')
 
+  const inputClasses = [
+    styles.input,
+    icon && styles.withIcon,
+    invalid && styles.invalid,
+  ]
+    .filter(Boolean)
+    .join(' ')
+
   return (
     <div
       ref={rootRef}
@@ -108,7 +120,7 @@ export function CityInput({
     >
       <input
         type="text"
-        className={styles.input}
+        className={inputClasses}
         value={query}
         placeholder={placeholder}
         onChange={(event) => handleInputChange(event.target.value)}
@@ -118,6 +130,7 @@ export function CityInput({
         aria-expanded={isOpen}
         aria-autocomplete="list"
       />
+      {icon && <span className={styles.icon}>{icon}</span>}
 
       {isOpen && (
         <ul className={styles.dropdown} role="listbox">

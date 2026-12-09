@@ -1,0 +1,22 @@
+.searchPage {
+  padding-top: 40px;
+  padding-bottom: 80px;
+}
+
+.title {
+  margin: 0 0 16px;
+  font-size: 30px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.note {
+  color: var(--color-text-muted);
+}
+
+.params {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.8;
+}

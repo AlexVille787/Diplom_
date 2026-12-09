@@ -1,20 +1,16 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { Outlet } from 'react-router-dom'
+import { Header } from '../Header/Header'
+import { Footer } from '../Footer/Footer'
 import styles from './Layout.module.css'
 
 export function Layout() {
   return (
     <div className={styles.layout}>
-      <header className={styles.header}>
-        <nav className={styles.nav}>
-          <NavLink to="/">Главная</NavLink>
-        </nav>
-      </header>
+      <Header />
       <main className={styles.main}>
         <Outlet />
       </main>
-      <footer className={styles.footer}>
-        <p>Diplom &copy; {new Date().getFullYear()}</p>
-      </footer>
+      <Footer />
     </div>
   )
 }

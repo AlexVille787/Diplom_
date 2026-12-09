@@ -10,11 +10,23 @@
   --color-border-dark: #c4c4c4;
   --color-bg: #f4f2f6;
   --color-white: #ffffff;
+  --color-error: #e74c3c;
 
   --radius: 4px;
   --shadow-dropdown: 0 4px 16px rgba(0, 0, 0, 0.15);
   --shadow-button-hover: 0 4px 12px rgba(255, 168, 0, 0.5);
   --transition: 0.2s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
 }
 
 *,

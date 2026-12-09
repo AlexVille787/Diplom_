@@ -25,6 +25,29 @@
   color: var(--color-text-muted);
 }
 
+.withIcon {
+  padding-right: 44px;
+}
+
+.invalid {
+  border-color: var(--color-error);
+}
+
+.icon {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  color: var(--color-border-dark);
+  pointer-events: none;
+}
+
+.icon svg {
+  width: 18px;
+  height: 18px;
+}
+
 .dropdown {
   position: absolute;
   top: calc(100% + 4px);
