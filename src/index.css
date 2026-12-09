@@ -1,3 +1,22 @@
+:root {
+  --color-primary: #ffa800;
+  --color-primary-hover: #ffca62;
+  --color-primary-pale: #ffe3ae;
+  --color-disabled: #979797;
+  --color-dark: #2d2d2d;
+  --color-text: #2d2d2d;
+  --color-text-muted: #928f94;
+  --color-border: #e5e5e5;
+  --color-border-dark: #c4c4c4;
+  --color-bg: #f4f2f6;
+  --color-white: #ffffff;
+
+  --radius: 4px;
+  --shadow-dropdown: 0 4px 16px rgba(0, 0, 0, 0.15);
+  --shadow-button-hover: 0 4px 12px rgba(255, 168, 0, 0.5);
+  --transition: 0.2s ease;
+}
+
 *,
 *::before,
 *::after {
@@ -13,8 +32,8 @@ body {
     'Segoe UI',
     sans-serif;
   line-height: 1.5;
-  color: #1a1a1a;
-  background-color: #ffffff;
+  color: var(--color-text);
+  background-color: var(--color-bg);
 }
 
 #root {

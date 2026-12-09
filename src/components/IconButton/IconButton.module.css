@@ -1,0 +1,25 @@
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius);
+  color: var(--color-white);
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.iconButton:hover:not(:disabled) {
+  color: var(--color-primary);
+}
+
+.iconButton:active:not(:disabled) {
+  color: var(--color-disabled);
+}
+
+.iconButton:disabled {
+  color: var(--color-disabled);
+  cursor: not-allowed;
+}

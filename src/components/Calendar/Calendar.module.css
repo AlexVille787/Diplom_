@@ -1,0 +1,85 @@
+.calendar {
+  display: inline-block;
+  padding: 16px;
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-dropdown);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.month {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.nav:hover {
+  color: var(--color-primary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 36px);
+  gap: 2px;
+}
+
+.day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition);
+}
+
+.day:hover:not(:disabled) {
+  background-color: var(--color-primary-pale);
+}
+
+.weekend {
+  font-weight: 700;
+}
+
+.outside {
+  color: var(--color-border-dark);
+}
+
+.selected,
+.selected:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background-color: var(--color-white);
+}
+
+.day:disabled {
+  color: var(--color-border);
+  cursor: not-allowed;
+}
