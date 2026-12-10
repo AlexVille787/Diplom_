@@ -106,6 +106,7 @@ export function SearchForm({ variant = 'hero', defaults }: SearchFormProps) {
             invalid={showErrors && !dateStart}
             className={styles.field}
           />
+          <span className={styles.swapSpacer} aria-hidden="true" />
           <DateInput
             value={dateEnd}
             onChange={setDateEnd}
@@ -120,7 +121,9 @@ export function SearchForm({ variant = 'hero', defaults }: SearchFormProps) {
         <Button
           type="submit"
           uppercase
-          className={isCompact ? styles.submitCompact : undefined}
+          className={
+            isCompact ? `${styles.submit} ${styles.submitCompact}` : styles.submit
+          }
         >
           Найти билеты
         </Button>

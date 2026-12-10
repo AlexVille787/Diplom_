@@ -1,7 +1,22 @@
 .hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 985px;
+  margin-top: calc(-1 * var(--header-height));
+  padding-top: var(--header-height);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background-image: url('../../../assets/images/banner.png');
   background-size: cover;
   background-position: center;
+  filter: contrast(1.25) brightness(0.85) saturate(1.1);
 }
 
 .inner {
@@ -9,8 +24,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 60px;
-  padding-top: 80px;
-  padding-bottom: 80px;
+  padding-bottom: 40px;
 }
 
 .title {
@@ -22,7 +36,7 @@
 
 .thin {
   display: block;
-  font-weight: 300;
+  font-weight: 100;
 }
 
 .bold {

@@ -1,15 +1,17 @@
 .header {
-  background-color: var(--color-dark);
+  position: relative;
+  z-index: 10;
 }
 
 .logoRow {
-  background-color: rgba(0, 0, 0, 0.2);
+  height: 60px;
+  background: transparent;
 }
 
 .rowInner {
   display: flex;
   align-items: center;
-  min-height: 60px;
+  height: 100%;
 }
 
 .logo {
@@ -19,12 +21,15 @@
 }
 
 .navRow {
-  background-color: rgba(255, 255, 255, 0.08);
+  height: 64px;
+  background-color: #292929;
 }
 
 .navList {
   display: flex;
+  align-items: center;
   gap: 48px;
+  height: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -32,7 +37,6 @@
 
 .navLink {
   display: inline-block;
-  padding: 16px 0;
   font-size: 18px;
   font-weight: 300;
   color: var(--color-white);

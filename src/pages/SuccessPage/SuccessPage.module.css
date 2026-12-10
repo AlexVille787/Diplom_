@@ -1,5 +1,6 @@
 .banner {
-  padding: 80px 0 140px;
+  margin-top: calc(-1 * var(--header-height));
+  padding: calc(var(--header-height) + 80px) 0 140px;
   background-image: url('../../assets/images/successBanner.png');
   background-size: cover;
   background-position: center;
