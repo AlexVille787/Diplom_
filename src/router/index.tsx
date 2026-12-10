@@ -7,6 +7,7 @@ import { SeatsPage } from '../pages/BookingPage/SeatsPage'
 import { PassengersPage } from '../pages/BookingPage/PassengersPage'
 import { PaymentPage } from '../pages/BookingPage/PaymentPage'
 import { ReviewPage } from '../pages/BookingPage/ReviewPage'
+import { SuccessPage } from '../pages/SuccessPage/SuccessPage'
 import { NotFoundPage } from '../pages/NotFoundPage/NotFoundPage'
 
 export const router = createBrowserRouter([
@@ -26,6 +27,7 @@ export const router = createBrowserRouter([
           { path: 'review', element: <ReviewPage /> },
         ],
       },
+      { path: 'success', element: <SuccessPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

@@ -11,7 +11,6 @@ import { RouteCard } from '../../components/RouteCard/RouteCard'
 import { TripDetails } from '../../components/TripDetails/TripDetails'
 import { Loader } from '../../components/Loader/Loader'
 import HumanIcon from '../../assets/icons/CircleHuman.svg?react'
-import CircleCheckIcon from '../../assets/icons/CircleCheck.svg?react'
 import styles from './BookingSteps.module.css'
 
 function buildOrderDirection(
@@ -50,46 +49,16 @@ function buildOrderDirection(
 export function ReviewPage() {
   useDocumentTitle('Проверка')
   const navigate = useNavigate()
-  const {
-    route,
-    departure,
-    arrival,
-    passengers,
-    contact,
-    paymentMethod,
-    resetBooking,
-  } = useBooking()
+  const { route, departure, arrival, passengers, contact, paymentMethod } =
+    useBooking()
   const [isSending, setIsSending] = useState(false)
   const [hasError, setHasError] = useState(false)
-  const [isDone, setIsDone] = useState(false)
 
   if (!route || !departure) {
     return (
       <div className={`container ${styles.empty}`}>
         <p>Сначала выберите маршрут и места.</p>
         <Link to="/search">Перейти к поиску</Link>
-      </div>
-    )
-  }
-
-  if (isDone) {
-    return (
-      <div className={`container ${styles.success}`}>
-        <CircleCheckIcon className={styles.successIcon} />
-        <h2 className={styles.successTitle}>Заказ оформлен!</h2>
-        <p>
-          Билеты отправлены на {contact.email}. Номер заказа придёт в
-          подтверждающем письме.
-        </p>
-        <Button
-          uppercase
-          onClick={() => {
-            resetBooking()
-            navigate('/')
-          }}
-        >
-          На главную
-        </Button>
       </div>
     )
   }
@@ -119,7 +88,9 @@ export function ReviewPage() {
     setIsSending(true)
     setHasError(false)
     createOrder(order)
-      .then(() => setIsDone(true))
+      .then((response) =>
+        navigate('/success', { state: { orderId: response?.order_id } }),
+      )
       .catch(() => setHasError(true))
       .finally(() => setIsSending(false))
   }

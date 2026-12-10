@@ -136,6 +136,11 @@ export interface OrderRequest {
   arrival?: OrderDirection
 }
 
+export interface OrderResponse {
+  message?: string
+  order_id?: string | number
+}
+
 export type RoutesSort = 'date' | 'price' | 'duration'
 
 export interface RoutesParams {

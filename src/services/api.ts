@@ -4,6 +4,7 @@ import type {
   CoachWithSeats,
   LastRoute,
   OrderRequest,
+  OrderResponse,
   RoutesParams,
   RoutesResponse,
   SeatsParams,
@@ -30,8 +31,8 @@ export function fetchSeats(
   })
 }
 
-export function createOrder(order: OrderRequest): Promise<void> {
-  return request<void>('/order', { method: 'POST', body: order })
+export function createOrder(order: OrderRequest): Promise<OrderResponse> {
+  return request<OrderResponse>('/order', { method: 'POST', body: order })
 }
 
 export function subscribe(email: string): Promise<void> {

@@ -1,0 +1,158 @@
+.banner {
+  padding: 80px 0 140px;
+  background-image: url('../../assets/images/successBanner.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.bannerTitle {
+  margin: 0;
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+.cardWrap {
+  margin-top: -80px;
+  padding-bottom: 80px;
+}
+
+.card {
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-dropdown);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 40px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.orderNumber {
+  font-size: 18px;
+  color: var(--color-text);
+}
+
+.orderSum {
+  font-size: 16px;
+  color: var(--color-text-muted);
+}
+
+.orderSum b {
+  font-size: 20px;
+  color: var(--color-text);
+}
+
+.steps {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  margin: 0;
+  padding: 40px;
+  list-style: none;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 160px;
+  text-align: center;
+}
+
+.stepIcon {
+  width: 84px;
+  height: 84px;
+}
+
+.stepText {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.cardBody {
+  padding: 40px;
+}
+
+.greeting {
+  margin: 0 0 24px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.cardBody p {
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.thanks {
+  font-weight: 700;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 40px;
+  background-color: var(--color-primary);
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ratingLabel {
+  font-size: 16px;
+  color: var(--color-dark);
+}
+
+.stars {
+  display: flex;
+  gap: 8px;
+}
+
+.starButton {
+  display: inline-flex;
+  padding: 2px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.85);
+  transition:
+    color var(--transition),
+    transform var(--transition);
+}
+
+.starButton:hover {
+  transform: scale(1.15);
+}
+
+.starIcon {
+  width: 28px;
+  height: 28px;
+}
+
+.homeButton {
+  background-color: transparent;
+  border: 1px solid var(--color-dark);
+  color: var(--color-dark);
+}
+
+.homeButton:hover:not(:disabled) {
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  box-shadow: none;
+}
