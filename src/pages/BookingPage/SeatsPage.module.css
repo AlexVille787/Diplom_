@@ -1,0 +1,286 @@
+.content {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  padding-top: 40px;
+  padding-bottom: 80px;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.side {
+  width: 320px;
+  flex-shrink: 0;
+}
+
+.title {
+  margin: 0 0 24px;
+  font-size: 26px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.empty {
+  padding: 60px 20px;
+  font-size: 18px;
+}
+
+.directionSection {
+  margin-bottom: 32px;
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-dropdown);
+}
+
+.trainSummary {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.directionBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background-color: var(--color-primary);
+  border-radius: var(--radius);
+}
+
+.badgeArrow {
+  width: 24px;
+  height: 16px;
+  color: var(--color-white);
+}
+
+.badgeArrowReverse {
+  transform: rotate(180deg);
+}
+
+.trainInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+}
+
+.trainTimes {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 18px;
+}
+
+.trainDuration {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.changeTrain {
+  margin-left: auto;
+  padding: 10px 20px;
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  text-decoration: none;
+  transition:
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.changeTrain:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.block {
+  padding: 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.blockTitle {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.counters {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.counterItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.classPicker {
+  display: flex;
+  gap: 32px;
+}
+
+.classButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.classButton:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.classButton:hover:not(:disabled),
+.classActive {
+  color: var(--color-primary);
+}
+
+.classIcon {
+  width: 48px;
+  height: 48px;
+}
+
+.wagonNumbers {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.wagonNumber {
+  padding: 2px 8px;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 20px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.wagonActive {
+  color: var(--color-text);
+  font-weight: 700;
+  background-color: var(--color-primary-pale);
+  border-radius: var(--radius);
+}
+
+.wagonHint {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.coachPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.coachNumber {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 16px;
+}
+
+.coachNumber b {
+  font-size: 44px;
+}
+
+.coachInfo {
+  display: flex;
+  gap: 40px;
+}
+
+.coachInfo p {
+  margin: 0;
+}
+
+.coachServices {
+  display: flex;
+  gap: 12px;
+  color: var(--color-text-muted);
+}
+
+.coachServices svg {
+  width: 24px;
+  height: 24px;
+}
+
+.seatPicker {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.seatButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.seatButton {
+  min-width: 36px;
+  height: 32px;
+  padding: 0 6px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-dark);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.seatButton:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.seatButtonActive {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.directionTotal {
+  margin: 0;
+  align-self: flex-end;
+  font-size: 16px;
+}
+
+.directionTotal b {
+  font-size: 24px;
+  color: var(--color-primary);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}

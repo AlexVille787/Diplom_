@@ -1,0 +1,64 @@
+.lastTickets {
+  margin-top: 32px;
+}
+
+.title {
+  margin: 0 0 20px;
+  font-size: 20px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  width: 100%;
+  padding: 16px;
+  background-color: var(--color-white);
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-dropdown);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: box-shadow var(--transition);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-button-hover);
+}
+
+.cities {
+  display: flex;
+  flex-direction: column;
+}
+
+.city {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.station {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.price {
+  grid-column: 1 / -1;
+  justify-self: end;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-primary);
+}

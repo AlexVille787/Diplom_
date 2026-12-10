@@ -1,0 +1,63 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--color-dark);
+  color: var(--color-white);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sectionTitle {
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.numberInput {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  background-color: var(--color-white);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--color-text);
+  outline: none;
+  appearance: textfield;
+}
+
+.numberInput:focus {
+  border-color: var(--color-primary);
+}
+
+.numberInput::-webkit-outer-spin-button,
+.numberInput::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.hourRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hourLabel {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.hours {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+}

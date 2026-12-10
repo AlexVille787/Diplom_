@@ -1,0 +1,170 @@
+.card {
+  display: flex;
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-dropdown);
+}
+
+.trainPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 200px;
+  flex-shrink: 0;
+  padding: 24px 16px;
+  background-color: #e5e2e6;
+  text-align: center;
+}
+
+.trainIconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border: 2px solid var(--color-white);
+  border-radius: 50%;
+  color: var(--color-white);
+}
+
+.trainIcon {
+  width: 36px;
+  height: 36px;
+}
+
+.trainName {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.trainRoute {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.directions {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 32px;
+}
+
+.directionRow {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 16px 0;
+}
+
+.directionRow + .directionRow {
+  border-top: 1px solid var(--color-border);
+}
+
+.point {
+  display: flex;
+  flex-direction: column;
+  min-width: 160px;
+}
+
+.time {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.city {
+  font-size: 16px;
+  color: var(--color-text);
+}
+
+.station {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.duration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.durationText {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.arrow {
+  width: 32px;
+  height: 20px;
+  color: var(--color-primary);
+}
+
+.arrowReverse {
+  transform: rotate(180deg);
+}
+
+.pricePanel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 280px;
+  flex-shrink: 0;
+  padding: 24px;
+  background-color: #f7f5f8;
+  border-left: 1px solid var(--color-border);
+}
+
+.priceList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.priceItem {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 16px;
+}
+
+.classLabel {
+  flex: 1;
+  color: var(--color-text);
+}
+
+.seatsCount {
+  color: var(--color-primary);
+}
+
+.price {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.price b {
+  font-size: 18px;
+  color: var(--color-text);
+}
+
+.amenities {
+  display: flex;
+  gap: 12px;
+}
+
+.amenityIcon {
+  width: 22px;
+  height: 22px;
+  color: var(--color-text-muted);
+}
+
+.selectButton {
+  align-self: flex-start;
+  margin-top: auto;
+}

@@ -11,12 +11,28 @@ import PointIcon from '../../assets/icons/Point.svg?react'
 import ReverseIcon from '../../assets/icons/Reverse.svg?react'
 import styles from './SearchForm.module.css'
 
-export function SearchForm() {
+interface SearchFormDefaults {
+  fromCity: City | null
+  toCity: City | null
+  dateStart: Date | null
+  dateEnd: Date | null
+}
+
+interface SearchFormProps {
+  variant?: 'hero' | 'compact'
+  defaults?: Partial<SearchFormDefaults>
+}
+
+export function SearchForm({ variant = 'hero', defaults }: SearchFormProps) {
   const navigate = useNavigate()
-  const [fromCity, setFromCity] = useState<City | null>(null)
-  const [toCity, setToCity] = useState<City | null>(null)
-  const [dateStart, setDateStart] = useState<Date | null>(null)
-  const [dateEnd, setDateEnd] = useState<Date | null>(null)
+  const [fromCity, setFromCity] = useState<City | null>(
+    defaults?.fromCity ?? null,
+  )
+  const [toCity, setToCity] = useState<City | null>(defaults?.toCity ?? null)
+  const [dateStart, setDateStart] = useState<Date | null>(
+    defaults?.dateStart ?? null,
+  )
+  const [dateEnd, setDateEnd] = useState<Date | null>(defaults?.dateEnd ?? null)
   const [showErrors, setShowErrors] = useState(false)
 
   function swapCities() {
@@ -33,14 +49,21 @@ export function SearchForm() {
     const params = new URLSearchParams({
       from_city_id: fromCity._id,
       to_city_id: toCity._id,
+      from_city_name: fromCity.name,
+      to_city_name: toCity.name,
       date_start: toApiDate(dateStart),
       date_end: toApiDate(dateEnd),
     })
     navigate(`/search?${params.toString()}`)
   }
 
+  const isCompact = variant === 'compact'
+  const formClasses = [styles.searchForm, isCompact && styles.compact]
+    .filter(Boolean)
+    .join(' ')
+
   return (
-    <form className={styles.searchForm} onSubmit={handleSubmit} noValidate>
+    <form className={formClasses} onSubmit={handleSubmit} noValidate>
       <fieldset className={styles.group}>
         <legend className={styles.groupTitle}>Направление</legend>
         <div className={styles.row}>
@@ -94,7 +117,11 @@ export function SearchForm() {
       </fieldset>
 
       <div className={styles.actions}>
-        <Button type="submit" uppercase>
+        <Button
+          type="submit"
+          uppercase
+          className={isCompact ? styles.submitCompact : undefined}
+        >
           Найти билеты
         </Button>
       </div>

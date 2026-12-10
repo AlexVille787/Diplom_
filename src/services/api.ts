@@ -10,7 +10,7 @@ import type {
 } from '../types/api'
 
 export function fetchCities(name: string): Promise<City[]> {
-  return request<City[]>('/routes/cities', { query: { name } })
+  return request<City[]>('/routes/cities', { query: { name: name || 'А' } })
 }
 
 export function fetchRoutes(params: RoutesParams): Promise<RoutesResponse> {

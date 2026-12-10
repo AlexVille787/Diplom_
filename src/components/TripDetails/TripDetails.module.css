@@ -1,0 +1,97 @@
+.details {
+  width: 100%;
+  background-color: var(--color-dark);
+  color: var(--color-white);
+}
+
+.title {
+  margin: 0;
+  padding: 20px;
+  font-size: 18px;
+  font-weight: 500;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.card {
+  padding: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.cardLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.humanIcon {
+  width: 20px;
+  height: 20px;
+  color: var(--color-primary);
+}
+
+.cardDate {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.cardRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 300;
+}
+
+.routeName {
+  text-align: right;
+}
+
+.times {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.times > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.time {
+  font-size: 20px;
+}
+
+.cityName {
+  font-size: 14px;
+}
+
+.station {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+.totalPrice {
+  font-size: 26px;
+  color: var(--color-primary);
+}

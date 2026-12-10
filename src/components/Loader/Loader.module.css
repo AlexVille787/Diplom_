@@ -1,0 +1,66 @@
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  padding: 120px 0;
+  background-color: #3d3d3d;
+}
+
+.text {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.track {
+  position: relative;
+  width: 320px;
+  height: 24px;
+  overflow: hidden;
+  border-bottom: 3px solid var(--color-primary);
+}
+
+.stripes {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-primary) 0 24px,
+    transparent 24px 40px
+  );
+  opacity: 0.5;
+  animation: stripes-move 1s linear infinite;
+}
+
+.train {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 72px;
+  height: 16px;
+  background-color: var(--color-primary);
+  border-radius: 3px 10px 0 0;
+  animation: train-move 2.4s ease-in-out infinite;
+}
+
+@keyframes stripes-move {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: -40px;
+  }
+}
+
+@keyframes train-move {
+  0% {
+    transform: translateX(-80px);
+  }
+  100% {
+    transform: translateX(340px);
+  }
+}
