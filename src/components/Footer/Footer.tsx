@@ -73,6 +73,7 @@ export function Footer() {
               }}
             />
             <Button
+            className={styles.emailSubmit}
               type="submit"
               variant="outline-dark"
               uppercase

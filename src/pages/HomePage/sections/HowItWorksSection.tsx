@@ -16,13 +16,13 @@ export function HowItWorksSection() {
       <div className="container">
         <div className={styles.header}>
           <h2 className={styles.title}>Как это работает</h2>
-          <Button variant="outline-dark">Узнать больше</Button>
+          <Button className={styles.knowMore}variant="outline-dark">Узнать больше</Button>
         </div>
         <ul className={styles.steps}>
           {steps.map(({ Icon, text }) => (
             <li key={text} className={styles.step}>
               <span className={styles.iconCircle}>
-                <Icon className={styles.icon} />
+                <Icon />
               </span>
               <p className={styles.stepText}>{text}</p>
             </li>

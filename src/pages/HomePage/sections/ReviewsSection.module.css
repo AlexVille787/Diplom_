@@ -1,11 +1,11 @@
 .reviews {
-  padding: 60px 0 80px;
+  padding: 152px 0 122px 0;
   background-color: var(--color-white);
 }
 
 .title {
-  margin: 0 0 48px;
-  font-size: 30px;
+  margin: 0 0 73px;
+  font-size: 36px;
   font-weight: 500;
   text-transform: uppercase;
   color: var(--color-text);
@@ -14,7 +14,7 @@
 .list {
   display: flex;
   gap: 100px;
-  margin: 0 0 48px;
+  margin: 0 0 137px;
   padding: 0;
   list-style: none;
 }
@@ -51,11 +51,11 @@
 }
 
 .text::before {
-  content: '« ';
+  content: '“ ';
 }
 
 .text::after {
-  content: ' »';
+  content: ' ”';
 }
 
 .dots {
