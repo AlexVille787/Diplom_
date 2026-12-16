@@ -1,62 +1,22 @@
 import type { WagonClass } from '../../types/api'
 import { DateInput } from '../DateInput/DateInput'
 import { Switch } from '../Switch/Switch'
-import type { FiltersState, HourRange } from './filters'
+import { PriceSlider } from '../PriceSlider/PriceSlider'
+import type { FiltersState } from './filters'
 import CoupeIcon from '../../assets/icons/Coupe.svg?react'
 import PlatzkartIcon from '../../assets/icons/OpenPlanSleepingCarriage.svg?react'
 import SedentaryIcon from '../../assets/icons/Sedentary.svg?react'
 import LuxIcon from '../../assets/icons/Star.svg?react'
 import WiFiIcon from '../../assets/icons/WiFi.svg?react'
 import ExpressIcon from '../../assets/icons/Rocket.svg?react'
+import RectangleArrowIcon from '../../assets/icons/RectangleArrow.svg?react'
+import SquarePlusIcon from '../../assets/icons/SquarePlus.svg?react'
+import SquareMinusIcon from '../../assets/icons/SquareMinus.svg?react'
 import styles from './FiltersSidebar.module.css'
 
 interface FiltersSidebarProps {
   value: FiltersState
   onChange: (filters: FiltersState) => void
-}
-
-function HourInputs({
-  label,
-  range,
-  onChange,
-}: {
-  label: string
-  range: HourRange
-  onChange: (range: HourRange) => void
-}) {
-  return (
-    <div className={styles.hourRow}>
-      <span className={styles.hourLabel}>{label}</span>
-      <input
-        type="number"
-        className={styles.numberInput}
-        placeholder="от"
-        min={0}
-        max={24}
-        value={range.from ?? ''}
-        onChange={(event) =>
-          onChange({
-            ...range,
-            from: event.target.value === '' ? null : Number(event.target.value),
-          })
-        }
-      />
-      <input
-        type="number"
-        className={styles.numberInput}
-        placeholder="до"
-        min={0}
-        max={24}
-        value={range.to ?? ''}
-        onChange={(event) =>
-          onChange({
-            ...range,
-            to: event.target.value === '' ? null : Number(event.target.value),
-          })
-        }
-      />
-    </div>
-  )
 }
 
 export function FiltersSidebar({ value, onChange }: FiltersSidebarProps) {
@@ -86,7 +46,7 @@ export function FiltersSidebar({ value, onChange }: FiltersSidebarProps) {
         />
       </div>
 
-      <div className={styles.section}>
+      <div className={`${styles.section} ${styles.section__options}`}>
         {classSwitches.map(({ wagonClass, label, Icon }) => (
           <Switch
             key={wagonClass}
@@ -114,57 +74,108 @@ export function FiltersSidebar({ value, onChange }: FiltersSidebarProps) {
 
       <div className={styles.section}>
         <span className={styles.sectionTitle}>Стоимость</span>
-        <div className={styles.hourRow}>
-          <span className={styles.hourLabel}>от</span>
-          <input
-            type="number"
-            className={styles.numberInput}
-            value={value.priceFrom ?? ''}
-            onChange={(event) =>
-              patch({
-                priceFrom: event.target.value === '' ? null : Number(event.target.value),
-              })
-            }
-          />
-          <span className={styles.hourLabel}>до</span>
-          <input
-            type="number"
-            className={styles.numberInput}
-            value={value.priceTo ?? ''}
-            onChange={(event) =>
-              patch({
-                priceTo: event.target.value === '' ? null : Number(event.target.value),
-              })
-            }
-          />
-        </div>
+        <PriceSlider
+          min={0}
+          max={10000}
+          from={value.priceFrom ?? 0}
+          to={value.priceTo ?? 10000}
+          step={10}
+          onChange={(from, to) =>
+            patch({
+              priceFrom: from <= 0 ? null : from,
+              priceTo: to >= 10000 ? null : to,
+            })
+          }
+        />
       </div>
 
-      {(['there', 'back'] as const).map((key) => (
-        <div key={key} className={styles.section}>
-          <Switch
-            label={key === 'there' ? 'Туда' : 'Обратно'}
-            checked={value[key].enabled}
-            onChange={(checked) => patch({ [key]: { ...value[key], enabled: checked } })}
-          />
-          {value[key].enabled && (
-            <div className={styles.hours}>
-              <HourInputs
-                label="Время отбытия"
-                range={value[key].departure}
-                onChange={(range) =>
-                  patch({ [key]: { ...value[key], departure: range } })
-                }
+      {(['there', 'back'] as const).map((key) => {
+        const direction = value[key]
+        return (
+          <div key={key} className={styles.section}>
+            <button
+              type="button"
+              className={styles.directionHeader}
+              onClick={() =>
+                patch({ [key]: { ...direction, enabled: !direction.enabled } })
+              }
+            >
+              <RectangleArrowIcon
+                className={`${styles.directionArrow} ${
+                  key === 'back' ? styles.directionArrowReverse : ''
+                }`}
               />
-              <HourInputs
-                label="Время прибытия"
-                range={value[key].arrival}
-                onChange={(range) => patch({ [key]: { ...value[key], arrival: range } })}
-              />
-            </div>
-          )}
-        </div>
-      ))}
+              <span className={styles.directionTitle}>
+                {key === 'there' ? 'Туда' : 'Обратно'}
+              </span>
+              {direction.enabled ? (
+                <SquareMinusIcon className={styles.toggleIcon} />
+              ) : (
+                <SquarePlusIcon className={styles.toggleIcon} />
+              )}
+            </button>
+
+            {direction.enabled && (
+              <div className={styles.directionSliders}>
+                <div className={styles.sliderGroup}>
+                  <span className={styles.sliderTitle}>Время отбытия</span>
+                  <PriceSlider
+                    min={0}
+                    max={24}
+                    step={1}
+                    showBounds={false}
+                    size="sm"
+                    formatValue={formatHour}
+                    from={direction.departure.from ?? 0}
+                    to={direction.departure.to ?? 24}
+                    onChange={(from, to) =>
+                      patch({
+                        [key]: {
+                          ...direction,
+                          departure: {
+                            from: from <= 0 ? null : from,
+                            to: to >= 24 ? null : to,
+                          },
+                        },
+                      })
+                    }
+                  />
+                </div>
+                <div className={styles.sliderGroup}>
+                  <span className={`${styles.sliderTitle} ${styles.sliderTitleRight}`}>
+                    Время прибытия
+                  </span>
+                  <PriceSlider
+                    min={0}
+                    max={24}
+                    step={1}
+                    showBounds={false}
+                    size="sm"
+                    formatValue={formatHour}
+                    from={direction.arrival.from ?? 0}
+                    to={direction.arrival.to ?? 24}
+                    onChange={(from, to) =>
+                      patch({
+                        [key]: {
+                          ...direction,
+                          arrival: {
+                            from: from <= 0 ? null : from,
+                            to: to >= 24 ? null : to,
+                          },
+                        },
+                      })
+                    }
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+        )
+      })}
     </aside>
   )
+}
+
+function formatHour(value: number): string {
+  return `${value}:00`
 }

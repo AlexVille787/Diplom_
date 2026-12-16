@@ -42,10 +42,7 @@
 .dropdown {
   position: absolute;
   top: calc(100% + 8px);
-  left: 0;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 20;
-}
-
-.dropdown > div {
-  box-shadow: var(--shadow-dropdown);
 }

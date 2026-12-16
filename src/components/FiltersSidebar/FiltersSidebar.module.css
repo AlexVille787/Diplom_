@@ -14,50 +14,71 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
+.section__options {
+  padding-left: 68px;
+  gap: 38px;
+}
+
 .sectionTitle {
   font-size: 16px;
   font-weight: 300;
 }
 
-.numberInput {
-  width: 100%;
-  min-width: 0;
-  padding: 8px 10px;
-  background-color: var(--color-white);
-  border: 1px solid transparent;
-  border-radius: var(--radius);
-  font-family: inherit;
-  font-size: 14px;
-  color: var(--color-text);
-  outline: none;
-  appearance: textfield;
-}
-
-.numberInput:focus {
-  border-color: var(--color-primary);
-}
-
-.numberInput::-webkit-outer-spin-button,
-.numberInput::-webkit-inner-spin-button {
-  appearance: none;
-  margin: 0;
-}
-
-.hourRow {
+.directionHeader {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 14px;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  color: var(--color-white);
+  text-align: left;
 }
 
-.hourLabel {
-  font-size: 14px;
-  font-weight: 300;
-  color: rgba(255, 255, 255, 0.8);
+.directionArrow {
+  width: 34px;
+  height: 28px;
+  color: var(--color-primary);
 }
 
-.hours {
+.directionArrowReverse {
+  transform: rotate(180deg);
+}
+
+.directionTitle {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.toggleIcon {
+  margin-left: auto;
+  width: 26px;
+  height: 26px;
+  color: var(--color-white);
+}
+
+.directionSliders {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 6px;
+}
+
+.sliderGroup {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding-top: 6px;
+}
+
+.sliderTitle {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--color-white);
+}
+
+.sliderTitleRight {
+  align-self: flex-end;
 }

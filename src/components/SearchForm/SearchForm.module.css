@@ -7,14 +7,19 @@
   background-color: rgba(41, 41, 41, 0.8);
 }
 
+.groups {
+  display: flex;
+  flex-direction: column;
+}
+
+.groups > .group + .group {
+  margin-top: 61px;
+}
+
 .group {
   margin: 0;
   padding: 0;
   border: none;
-}
-
-.group + .group {
-  margin-top: 61px;
 }
 
 .groupTitle {
@@ -75,20 +80,25 @@
 }
 
 .compact {
-  flex-direction: row;
-  align-items: flex-end;
-  gap: 32px;
   max-width: none;
-  padding: 24px 0;
-  background-color: transparent;
+  width: 100%;
+  padding: 28px 41px 76px 44px;
+  background-color: rgba(41, 41, 41, 0.8);
+  border-radius: 0;
+}
+
+.compact .groups {
+  flex-direction: row;
+  gap: 61px;
+}
+
+.compact .groups > .group + .group {
+  margin-top: 0;
 }
 
 .compact .group {
   flex: 1;
-}
-
-.compact .group + .group {
-  margin-top: 0;
+  min-width: 0;
 }
 
 .compact .groupTitle {
@@ -97,18 +107,5 @@
 }
 
 .compact .actions {
-  margin-top: 0;
-  padding-bottom: 2px;
-}
-
-.submitCompact {
-  background-color: transparent;
-  border: 1px solid var(--color-primary);
-  color: var(--color-primary);
-}
-
-.submitCompact:hover:not(:disabled) {
-  background-color: var(--color-primary);
-  color: var(--color-dark);
-  box-shadow: none;
+  margin-top: 24px;
 }

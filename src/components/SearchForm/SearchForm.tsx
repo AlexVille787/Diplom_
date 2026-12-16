@@ -64,67 +64,63 @@ export function SearchForm({ variant = 'hero', defaults }: SearchFormProps) {
 
   return (
     <form className={formClasses} onSubmit={handleSubmit} noValidate>
-      <fieldset className={styles.group}>
-        <legend className={styles.groupTitle}>Направление</legend>
-        <div className={styles.row}>
-          <CityInput
-            value={fromCity}
-            onChange={setFromCity}
-            fetchCities={fetchCities}
-            placeholder="Откуда"
-            icon={<PointIcon />}
-            invalid={showErrors && !fromCity}
-            className={styles.field}
-          />
-          <button
-            type="button"
-            className={styles.swap}
-            onClick={swapCities}
-            aria-label="Поменять города местами"
-          >
-            <ReverseIcon className={styles.swapIcon} />
-          </button>
-          <CityInput
-            value={toCity}
-            onChange={setToCity}
-            fetchCities={fetchCities}
-            placeholder="Куда"
-            icon={<PointIcon />}
-            invalid={showErrors && !toCity}
-            className={styles.field}
-          />
-        </div>
-      </fieldset>
+      <div className={styles.groups}>
+        <fieldset className={styles.group}>
+          <legend className={styles.groupTitle}>Направление</legend>
+          <div className={styles.row}>
+            <CityInput
+              value={fromCity}
+              onChange={setFromCity}
+              fetchCities={fetchCities}
+              placeholder="Откуда"
+              icon={<PointIcon />}
+              invalid={showErrors && !fromCity}
+              className={styles.field}
+            />
+            <button
+              type="button"
+              className={styles.swap}
+              onClick={swapCities}
+              aria-label="Поменять города местами"
+            >
+              <ReverseIcon className={styles.swapIcon} />
+            </button>
+            <CityInput
+              value={toCity}
+              onChange={setToCity}
+              fetchCities={fetchCities}
+              placeholder="Куда"
+              icon={<PointIcon />}
+              invalid={showErrors && !toCity}
+              className={styles.field}
+            />
+          </div>
+        </fieldset>
 
-      <fieldset className={styles.group}>
-        <legend className={styles.groupTitle}>Дата</legend>
-        <div className={styles.row}>
-          <DateInput
-            value={dateStart}
-            onChange={setDateStart}
-            minDate={new Date()}
-            invalid={showErrors && !dateStart}
-            className={styles.field}
-          />
-          <span className={styles.swapSpacer} aria-hidden="true" />
-          <DateInput
-            value={dateEnd}
-            onChange={setDateEnd}
-            minDate={dateStart ?? new Date()}
-            invalid={showErrors && !dateEnd}
-            className={styles.field}
-          />
-        </div>
-      </fieldset>
+        <fieldset className={styles.group}>
+          <legend className={styles.groupTitle}>Дата</legend>
+          <div className={styles.row}>
+            <DateInput
+              value={dateStart}
+              onChange={setDateStart}
+              minDate={new Date()}
+              invalid={showErrors && !dateStart}
+              className={styles.field}
+            />
+            <span className={styles.swapSpacer} aria-hidden="true" />
+            <DateInput
+              value={dateEnd}
+              onChange={setDateEnd}
+              minDate={dateStart ?? new Date()}
+              invalid={showErrors && !dateEnd}
+              className={styles.field}
+            />
+          </div>
+        </fieldset>
+      </div>
 
       <div className={styles.actions}>
-        <Button
-          type="submit"
-          uppercase
-          className={
-            isCompact ? `${styles.submit} ${styles.submitCompact}` : styles.submit
-          }
-        >
+        <Button type="submit" uppercase className={styles.submit}>
           Найти билеты
         </Button>
       </div>
