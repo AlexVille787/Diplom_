@@ -66,7 +66,7 @@ export function RouteCard({
     <article className={styles.card}>
       <div className={styles.trainPanel}>
         <span className={styles.trainIconWrap}>
-          <TrainIcon className={styles.trainIcon} />
+          <TrainIcon />
         </span>
         <span className={styles.trainName}>{departure.train.name}</span>
         <span className={styles.trainRoute}>
@@ -100,6 +100,8 @@ export function RouteCard({
             )
           })}
         </ul>
+<div className={styles.buttonAmenities}>
+
         <div className={styles.amenities}>
           {departure.have_wifi && <WiFiIcon className={styles.amenityIcon} />}
           {departure.have_air_conditioning && (
@@ -109,6 +111,7 @@ export function RouteCard({
         <Button className={styles.selectButton} onClick={onSelect}>
           {selectLabel}
         </Button>
+        </div>
       </div>
     </article>
   )

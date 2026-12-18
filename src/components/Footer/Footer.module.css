@@ -29,7 +29,7 @@
 .contactItem {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
+  gap: 36px;
   max-width: 300px;
   font-size: 24px;
   font-weight: 400;
@@ -37,8 +37,8 @@
 
 .contactIcon {
   flex-shrink: 0;
-  width: 20px;
-  height: 20px;
+  width: 30px;
+  height: 30px;
   color: var(--color-white);
 }
 
@@ -54,7 +54,7 @@
 
 .subscribeForm {
   display: flex;
-  gap: 16px;
+  gap: 33px;
   margin-bottom: 32px;
 }
 
@@ -100,8 +100,8 @@
 }
 
 .logo {
-  font-size: 24px;
-  font-weight: 700;
+  font-size: 36px;
+  font-weight: 900;
 }
 
 .toTop {
