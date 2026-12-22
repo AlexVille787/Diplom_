@@ -3,6 +3,9 @@ import { useNavigate } from 'react-router-dom'
 import { fetchLastRoutes } from '../../services/api'
 import type { LastRoute } from '../../types/api'
 import { formatPrice } from '../../utils/format'
+import WiFiIcon from '../../assets/icons/WiFi.svg?react'
+import RocketIcon from '../../assets/icons/Rocket.svg?react'
+import ConditionerIcon from '../../assets/icons/Conditioner.svg?react'
 import styles from './LastTickets.module.css'
 
 export function LastTickets() {
@@ -53,14 +56,25 @@ export function LastTickets() {
                     {from.railway_station_name} вокзал
                   </span>
                 </span>
-                <span className={styles.cities}>
+                <span className={`${styles.cities} ${styles.citiesRight}`}>
                   <span className={styles.city}>{to.city.name}</span>
                   <span className={styles.station}>
                     {to.railway_station_name} вокзал
                   </span>
                 </span>
-                <span className={styles.price}>
-                  {formatPrice(ticket.min_price)}
+                <span className={styles.cardFooter}>
+                  <span className={styles.amenities}>
+                    {ticket.departure.have_wifi && (
+                      <WiFiIcon className={styles.amenityIcon} />
+                    )}
+                    {ticket.is_express && <RocketIcon className={styles.amenityIcon} />}
+                    {ticket.departure.have_air_conditioning && (
+                      <ConditionerIcon className={styles.amenityIcon} />
+                    )}
+                  </span>
+                  <span className={styles.price}>
+                    от <b>{formatPrice(ticket.min_price)}</b>
+                  </span>
                 </span>
               </button>
             </li>

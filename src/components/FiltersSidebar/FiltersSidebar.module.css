@@ -10,8 +10,8 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 43px 36px 36px 29px;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .section__options {
@@ -19,9 +19,17 @@
   gap: 38px;
 }
 
+.section__date {
+  gap: 26px;
+}
 .sectionTitle {
-  font-size: 16px;
-  font-weight: 300;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.sectionTitle__date {
+  display: inline-block;
+  margin-bottom: 8px;
 }
 
 .directionHeader {
@@ -81,4 +89,13 @@
 
 .sliderTitleRight {
   align-self: flex-end;
+}
+
+.dateButton {
+  padding-block: 10px;
+  font-size: 18px;
+}
+
+.optionIcon {
+  color:var(--color-border)
 }

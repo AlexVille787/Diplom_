@@ -6,12 +6,25 @@ interface SwitchProps {
   onChange: (checked: boolean) => void
   label: string
   icon?: ReactNode
+  iconClassName?: string
 }
 
-export function Switch({ checked, onChange, label, icon }: SwitchProps) {
+export function Switch({
+  checked,
+  onChange,
+  label,
+  icon,
+  iconClassName,
+}: SwitchProps) {
   return (
     <label className={styles.switch}>
-      {icon && <span className={styles.icon}>{icon}</span>}
+      {icon && (
+        <span
+          className={[styles.icon, iconClassName].filter(Boolean).join(' ')}
+        >
+          {icon}
+        </span>
+      )}
       <span className={styles.label}>{label}</span>
       <input
         type="checkbox"

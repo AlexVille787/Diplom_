@@ -44,10 +44,15 @@
   flex-direction: column;
 }
 
+.citiesRight {
+  text-align: right;
+}
+
 .city {
   font-size: 16px;
   font-weight: 500;
   color: var(--color-text);
+  text-transform: capitalize;
 }
 
 .station {
@@ -55,10 +60,32 @@
   color: var(--color-text-muted);
 }
 
-.price {
+.cardFooter {
   grid-column: 1 / -1;
-  justify-self: end;
-  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.amenities {
+  display: flex;
+  gap: 12px;
+}
+
+.amenityIcon {
+  width: 18px;
+  height: 18px;
+  color: var(--color-text-muted);
+}
+
+.price {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.price b {
+  font-size: 20px;
   font-weight: 700;
   color: var(--color-primary);
 }

@@ -20,9 +20,14 @@ interface FiltersSidebarProps {
 }
 
 export function FiltersSidebar({ value, onChange }: FiltersSidebarProps) {
-  const patch = (partial: Partial<FiltersState>) => onChange({ ...value, ...partial })
+  const patch = (partial: Partial<FiltersState>) =>
+    onChange({ ...value, ...partial })
 
-  const classSwitches: { wagonClass: WagonClass; label: string; Icon: typeof CoupeIcon }[] = [
+  const classSwitches: {
+    wagonClass: WagonClass
+    label: string
+    Icon: typeof CoupeIcon
+  }[] = [
     { wagonClass: 'second', label: 'Купе', Icon: CoupeIcon },
     { wagonClass: 'third', label: 'Плацкарт', Icon: PlatzkartIcon },
     { wagonClass: 'fourth', label: 'Сидячий', Icon: SedentaryIcon },
@@ -31,19 +36,31 @@ export function FiltersSidebar({ value, onChange }: FiltersSidebarProps) {
 
   return (
     <aside className={styles.sidebar}>
-      <div className={styles.section}>
-        <span className={styles.sectionTitle}>Дата поездки</span>
-        <DateInput
-          value={value.dateStart}
-          onChange={(date) => patch({ dateStart: date })}
-        />
-      </div>
-      <div className={styles.section}>
-        <span className={styles.sectionTitle}>Дата возвращения</span>
-        <DateInput
-          value={value.dateEnd}
-          onChange={(date) => patch({ dateEnd: date })}
-        />
+      <div className={`${styles.section} ${styles.section__date}`}>
+        <label>
+          <span
+            className={`${styles.sectionTitle} ${styles.sectionTitle__date}`}
+          >
+            Дата поездки
+          </span>
+          <DateInput
+            value={value.dateStart}
+            onChange={(date) => patch({ dateStart: date })}
+            buttonClassName={styles.dateButton}
+          />
+        </label>
+        <label>
+          <span
+            className={`${styles.sectionTitle} ${styles.sectionTitle__date}`}
+          >
+            Дата возвращения
+          </span>
+          <DateInput
+            value={value.dateEnd}
+            onChange={(date) => patch({ dateEnd: date })}
+            buttonClassName={styles.dateButton}
+          />
+        </label>
       </div>
 
       <div className={`${styles.section} ${styles.section__options}`}>
@@ -51,6 +68,7 @@ export function FiltersSidebar({ value, onChange }: FiltersSidebarProps) {
           <Switch
             key={wagonClass}
             label={label}
+            iconClassName={styles.optionIcon}
             icon={<Icon />}
             checked={value.classes[wagonClass]}
             onChange={(checked) =>
@@ -61,12 +79,14 @@ export function FiltersSidebar({ value, onChange }: FiltersSidebarProps) {
         <Switch
           label="Wi-Fi"
           icon={<WiFiIcon />}
+          iconClassName={styles.optionIcon}
           checked={value.wifi}
           onChange={(checked) => patch({ wifi: checked })}
         />
         <Switch
           label="Экспресс"
           icon={<ExpressIcon />}
+          iconClassName={styles.optionIcon}
           checked={value.express}
           onChange={(checked) => patch({ express: checked })}
         />
@@ -142,7 +162,9 @@ export function FiltersSidebar({ value, onChange }: FiltersSidebarProps) {
                   />
                 </div>
                 <div className={styles.sliderGroup}>
-                  <span className={`${styles.sliderTitle} ${styles.sliderTitleRight}`}>
+                  <span
+                    className={`${styles.sliderTitle} ${styles.sliderTitleRight}`}
+                  >
                     Время прибытия
                   </span>
                   <PriceSlider

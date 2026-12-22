@@ -11,6 +11,7 @@ interface DateInputProps {
   placeholder?: string
   invalid?: boolean
   className?: string
+  buttonClassName?: string
 }
 
 function formatInputDate(date: Date): string {
@@ -27,6 +28,7 @@ export function DateInput({
   placeholder = 'ДД/ММ/ГГ',
   invalid = false,
   className,
+  buttonClassName,
 }: DateInputProps) {
   const [isOpen, setIsOpen] = useState(false)
   const rootRef = useClickOutside<HTMLDivElement>(() => setIsOpen(false))
@@ -39,6 +41,7 @@ export function DateInput({
   const inputClasses = [
     styles.input,
     invalid && styles.invalid,
+    buttonClassName,
     !value && styles.placeholderShown,
   ]
     .filter(Boolean)
