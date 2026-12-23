@@ -1,10 +1,10 @@
 .lastTickets {
-  margin-top: 32px;
+  margin-top: 94px;
 }
 
 .title {
-  margin: 0 0 20px;
-  font-size: 20px;
+  margin: 0 0 26px;
+  font-size: 30px;
   font-weight: 500;
   text-transform: uppercase;
   color: var(--color-text);
@@ -13,7 +13,7 @@
 .list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 17px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -22,9 +22,12 @@
 .card {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px 12px;
+  align-items: start;
+  column-gap: 8px;
   width: 100%;
+  height: 161px;
   padding: 16px;
+  box-sizing: border-box;
   background-color: var(--color-white);
   border: none;
   border-radius: var(--radius);
@@ -42,30 +45,32 @@
 .cities {
   display: flex;
   flex-direction: column;
+  gap: 2px;
 }
 
 .citiesRight {
   text-align: right;
+  align-items: flex-end;
 }
 
 .city {
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--color-text);
+  font-size: 20px;
+  font-weight: 400;
+  color: #292929;
   text-transform: capitalize;
 }
 
 .station {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--color-text-muted);
 }
 
 .cardFooter {
   grid-column: 1 / -1;
   display: flex;
+  align-self: end;
   align-items: center;
   justify-content: space-between;
-  margin-top: 8px;
 }
 
 .amenities {
@@ -76,7 +81,7 @@
 .amenityIcon {
   width: 18px;
   height: 18px;
-  color: var(--color-text-muted);
+  color: var(--color-border);
 }
 
 .price {
@@ -85,7 +90,9 @@
 }
 
 .price b {
-  font-size: 20px;
+  font-size: 36px;
   font-weight: 700;
   color: var(--color-primary);
+  line-height: 35px;
+  display: inline-block;
 }
