@@ -34,7 +34,8 @@ export function Pagination({
         disabled={currentPage <= 1}
         aria-label="Предыдущая страница"
       >
-        <Chevron direction="left" />
+        <Chevron direction="left"
+        className={styles.chevronIcon} />
       </button>
 
       {items.map((item, index) =>
@@ -62,7 +63,8 @@ export function Pagination({
         disabled={currentPage >= totalPages}
         aria-label="Следующая страница"
       >
-        <Chevron direction="right" />
+        <Chevron direction="right" 
+        className={`${styles.chevronIcon} ${styles.chevronIcon_rotate}`}/>
       </button>
     </nav>
   )

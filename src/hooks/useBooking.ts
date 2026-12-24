@@ -6,6 +6,7 @@ import type {
   PassengerData,
   PaymentMethod,
 } from '../types/booking'
+import type { FiltersState } from '../utils/filters'
 
 export interface BookingContextValue {
   route: RouteItem | null
@@ -20,6 +21,12 @@ export interface BookingContextValue {
   setContact: (contact: ContactData) => void
   paymentMethod: PaymentMethod
   setPaymentMethod: (method: PaymentMethod) => void
+  searchFilters: FiltersState | null
+  setSearchFilters: (filters: FiltersState | null) => void
+  filtersUrlKey: string | null
+  setFiltersUrlKey: (key: string | null) => void
+  lastSearch: string
+  setLastSearch: (search: string) => void
   resetBooking: () => void
 }
 

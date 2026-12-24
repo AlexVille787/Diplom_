@@ -17,32 +17,42 @@ function buildOrderDirection(
   booking: DirectionBooking,
   passengers: PassengerData[],
 ): OrderDirection {
-  const seatPassengers = passengers.slice(0, booking.seats.length)
+  const seatEntries = [
+    ...booking.adults.seats.map((seat) => ({ ...seat, isChild: false })),
+    ...booking.children.seats.map((seat) => ({ ...seat, isChild: true })),
+  ]
+
+  const seats = seatEntries.map((entry, index) => {
+    const passenger = passengers[index]
+    return {
+      coach_id: entry.coachId,
+      seat_number: entry.seatNumber,
+      is_child: entry.isChild,
+      include_children_seat: false,
+      person_info: {
+        is_adult: !entry.isChild,
+        first_name: passenger?.firstName ?? '',
+        last_name: passenger?.lastName ?? '',
+        patronymic: passenger?.patronymic ?? '',
+        gender: passenger?.gender === 'male',
+        birthday: passenger?.birthday ? toApiDate(passenger.birthday) : '',
+        document_type:
+          passenger?.documentType === 'birth_cert'
+            ? 'Свидетельство о рождении'
+            : 'Паспорт РФ',
+        document_data:
+          `${passenger?.docSeries ?? ''} ${passenger?.docNumber ?? ''}`.trim(),
+      },
+    }
+  })
+
+  for (let i = 0; i < Math.min(booking.childrenNoSeat, seats.length); i++) {
+    seats[i].include_children_seat = true
+  }
+
   return {
     route_direction_id: booking.directionId,
-    seats: booking.seats.map((seatNumber, index) => {
-      const passenger = seatPassengers[index]
-      return {
-        coach_id: booking.coachId ?? '',
-        seat_number: seatNumber,
-        is_child: passenger?.type === 'child',
-        include_children_seat: false,
-        person_info: {
-          is_adult: passenger?.type !== 'child',
-          first_name: passenger?.firstName ?? '',
-          last_name: passenger?.lastName ?? '',
-          patronymic: passenger?.patronymic ?? '',
-          gender: passenger?.gender === 'male',
-          birthday: passenger?.birthday ? toApiDate(passenger.birthday) : '',
-          document_type:
-            passenger?.documentType === 'birth_cert'
-              ? 'Свидетельство о рождении'
-              : 'Паспорт РФ',
-          document_data:
-            `${passenger?.docSeries ?? ''} ${passenger?.docNumber ?? ''}`.trim(),
-        },
-      }
-    }),
+    seats,
   }
 }
 

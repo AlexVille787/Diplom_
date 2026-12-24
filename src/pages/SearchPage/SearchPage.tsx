@@ -5,11 +5,8 @@ import { useBooking } from '../../hooks/useBooking'
 import { fetchRoutes } from '../../services/api'
 import type { RouteItem, RoutesResponse, RoutesSort } from '../../types/api'
 import { fromApiDate } from '../../utils/format'
-import {
-  createDefaultFilters,
-  filtersToParams,
-} from '../../components/FiltersSidebar/filters'
-import type { FiltersState } from '../../components/FiltersSidebar/filters'
+import { createDefaultFilters, filtersToParams } from '../../utils/filters'
+import type { FiltersState } from '../../utils/filters'
 import { FiltersSidebar } from '../../components/FiltersSidebar/FiltersSidebar'
 import { SearchBanner } from '../../components/SearchBanner/SearchBanner'
 import { Stepper } from '../../components/Stepper/Stepper'
@@ -32,18 +29,27 @@ export function SearchPage() {
   useDocumentTitle('Поиск билетов')
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
-  const { setRoute, setDeparture, setArrival } = useBooking()
+  const {
+    setRoute,
+    setDeparture,
+    setArrival,
+    searchFilters,
+    setSearchFilters,
+    filtersUrlKey,
+    setFiltersUrlKey,
+    setLastSearch,
+  } = useBooking()
 
   const fromCityId = searchParams.get('from_city_id')
   const toCityId = searchParams.get('to_city_id')
+  const dateStartParam = searchParams.get('date_start')
+  const dateEndParam = searchParams.get('date_end')
   const urlKey = searchParams.toString()
 
-  const [filters, setFilters] = useState<FiltersState>(() =>
-    createDefaultFilters(
-      fromApiDate(searchParams.get('date_start')),
-      fromApiDate(searchParams.get('date_end')),
-    ),
-  )
+  const filters =
+    searchFilters ??
+    createDefaultFilters(fromApiDate(dateStartParam), fromApiDate(dateEndParam))
+
   const [prevUrlKey, setPrevUrlKey] = useState(urlKey)
   const [sort, setSort] = useState<RoutesSort>('date')
   const [limit, setLimit] = useState(5)
@@ -54,14 +60,31 @@ export function SearchPage() {
 
   if (urlKey !== prevUrlKey) {
     setPrevUrlKey(urlKey)
-    setFilters(
-      createDefaultFilters(
-        fromApiDate(searchParams.get('date_start')),
-        fromApiDate(searchParams.get('date_end')),
-      ),
-    )
     setPage(1)
   }
+
+  useEffect(() => {
+    if (filtersUrlKey === urlKey) return
+
+    const timer = setTimeout(() => {
+      setSearchFilters(
+        createDefaultFilters(
+          fromApiDate(dateStartParam),
+          fromApiDate(dateEndParam),
+        ),
+      )
+      setFiltersUrlKey(urlKey)
+    }, 0)
+
+    return () => clearTimeout(timer)
+  }, [
+    urlKey,
+    filtersUrlKey,
+    dateStartParam,
+    dateEndParam,
+    setSearchFilters,
+    setFiltersUrlKey,
+  ])
 
   useEffect(() => {
     if (!fromCityId || !toCityId) return
@@ -99,7 +122,7 @@ export function SearchPage() {
   }, [fromCityId, toCityId, filters, sort, limit, page])
 
   function handleFiltersChange(next: FiltersState) {
-    setFilters(next)
+    setSearchFilters(next)
     setPage(1)
   }
 
@@ -117,6 +140,7 @@ export function SearchPage() {
     setRoute(route)
     setDeparture(null)
     setArrival(null)
+    setLastSearch(`?${urlKey}`)
     navigate('/booking/seats')
   }
 

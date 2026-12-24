@@ -65,10 +65,9 @@ export function TripDetails() {
     (sum, b) => sum + (b?.childrenPrice ?? 0),
     0,
   )
-  const adultsCount = departure?.ticketsCount.adults ?? 0
+  const adultsCount = departure?.adults.seats.length ?? 0
   const childrenCount =
-    (departure?.ticketsCount.children ?? 0) +
-    (departure?.ticketsCount.childrenNoSeat ?? 0)
+    (departure?.children.seats.length ?? 0) + (departure?.childrenNoSeat ?? 0)
 
   return (
     <aside className={styles.details}>

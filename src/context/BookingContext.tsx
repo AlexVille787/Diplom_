@@ -7,6 +7,7 @@ import type {
   PassengerData,
   PaymentMethod,
 } from '../types/booking'
+import type { FiltersState } from '../utils/filters'
 import { BookingContext } from '../hooks/useBooking'
 import type { BookingContextValue } from '../hooks/useBooking'
 
@@ -25,6 +26,9 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   const [passengers, setPassengers] = useState<PassengerData[]>([])
   const [contact, setContact] = useState<ContactData>(emptyContact)
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('cash')
+  const [searchFilters, setSearchFilters] = useState<FiltersState | null>(null)
+  const [filtersUrlKey, setFiltersUrlKey] = useState<string | null>(null)
+  const [lastSearch, setLastSearch] = useState('')
 
   const value = useMemo<BookingContextValue>(
     () => ({
@@ -40,6 +44,12 @@ export function BookingProvider({ children }: { children: ReactNode }) {
       setContact,
       paymentMethod,
       setPaymentMethod,
+      searchFilters,
+      setSearchFilters,
+      filtersUrlKey,
+      setFiltersUrlKey,
+      lastSearch,
+      setLastSearch,
       resetBooking: () => {
         setRoute(null)
         setDeparture(null)
@@ -47,9 +57,22 @@ export function BookingProvider({ children }: { children: ReactNode }) {
         setPassengers([])
         setContact(emptyContact)
         setPaymentMethod('cash')
+        setSearchFilters(null)
+        setFiltersUrlKey(null)
+        setLastSearch('')
       },
     }),
-    [route, departure, arrival, passengers, contact, paymentMethod],
+    [
+      route,
+      departure,
+      arrival,
+      passengers,
+      contact,
+      paymentMethod,
+      searchFilters,
+      filtersUrlKey,
+      lastSearch,
+    ],
   )
 
   return (

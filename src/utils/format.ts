@@ -6,6 +6,16 @@ export function formatDuration(seconds: number): string {
   return `${hours} ч ${minutes} мин`
 }
 
+export function formatDurationLong(seconds: number): string {
+  const totalMinutes = Math.round(seconds / 60)
+  const hours = Math.floor(totalMinutes / 60)
+  const minutes = totalMinutes % 60
+  const hourText = hours === 1 ? 'час' : hours < 5 ? 'часа' : 'часов'
+  const minuteText =
+    minutes === 1 ? 'минута' : minutes > 1 && minutes < 5 ? 'минуты' : 'минут'
+  return `${hours} ${hourText} ${minutes} ${minuteText}`
+}
+
 export function formatDateTime(unixSeconds: number): string {
   const date = new Date(unixSeconds * 1000)
   const time = date.toLocaleTimeString('ru-RU', {

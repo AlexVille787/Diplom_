@@ -1,17 +1,22 @@
 import type { WagonClass } from './api'
 
-export interface TicketsCount {
-  adults: number
-  children: number
-  childrenNoSeat: number
+export interface SelectedSeat {
+  coachId: string
+  seatNumber: number
+}
+
+export interface TicketGroup {
+  classType: WagonClass | null
+  coachId: string | null
+  seats: SelectedSeat[]
+  price: number
 }
 
 export interface DirectionBooking {
   directionId: string
-  ticketsCount: TicketsCount
-  classType: WagonClass | null
-  coachId: string | null
-  seats: number[]
+  adults: TicketGroup
+  children: TicketGroup
+  childrenNoSeat: number
   seatsPrice: number
   adultsPrice: number
   childrenPrice: number

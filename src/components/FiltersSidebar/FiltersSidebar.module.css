@@ -16,7 +16,7 @@
 
 .section__options {
   padding-left: 68px;
-  gap: 38px;
+  gap: 24px;
 }
 
 .section__date {
@@ -97,5 +97,5 @@
 }
 
 .optionIcon {
-  color:var(--color-border)
+  color: var(--color-border);
 }

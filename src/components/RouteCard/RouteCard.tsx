@@ -94,7 +94,7 @@ export function RouteCard({
                   <span className={styles.seatsCount}>{seats}</span>
                 )}
                 <span className={styles.price}>
-                  от <b>{minPrice.toLocaleString('ru-RU')}</b> ₽
+                  от <b>{minPrice.toLocaleString('ru-RU')}</b> <span className={styles.currency}>₽</span>
                 </span>
               </li>
             )

@@ -8,19 +8,27 @@ import type {
   RouteDirection,
   WagonClass,
 } from '../../types/api'
-import type { DirectionBooking, TicketsCount } from '../../types/booking'
-import { formatDuration, formatPrice, formatTime } from '../../utils/format'
+import type {
+  DirectionBooking,
+  SelectedSeat,
+  TicketGroup,
+} from '../../types/booking'
+import { formatDurationLong, formatPrice, formatTime } from '../../utils/format'
+import { createDefaultFilters } from '../../utils/filters'
 import {
   childPriceRate,
   wagonClassLabels,
   wagonClassOrder,
 } from '../../utils/wagonClass'
 import { Button } from '../../components/Button/Button'
-import { Counter } from '../../components/Counter/Counter'
 import { CoachScheme } from '../../components/CoachScheme/CoachScheme'
+import { FiltersSidebar } from '../../components/FiltersSidebar/FiltersSidebar'
 import { LastTickets } from '../../components/LastTickets/LastTickets'
 import { Loader } from '../../components/Loader/Loader'
+import { Tooltip } from '../../components/Tooltip/Tooltip'
 import ArrowIcon from '../../assets/icons/Arrow.svg?react'
+import TrainIcon from '../../assets/icons/Train.svg?react'
+import ClockIcon from '../../assets/icons/Clock.svg?react'
 import SedentaryIcon from '../../assets/icons/Sedentary.svg?react'
 import PlatzkartIcon from '../../assets/icons/OpenPlanSleepingCarriage.svg?react'
 import CoupeIcon from '../../assets/icons/Coupe.svg?react'
@@ -37,6 +45,32 @@ const classIcons: Record<WagonClass, typeof CoupeIcon> = {
   first: LuxIcon,
 }
 
+type GroupKey = 'adults' | 'children' | 'childrenNoSeat'
+
+const groupLabels: Record<GroupKey, string> = {
+  adults: 'Взрослых',
+  children: 'Детских',
+  childrenNoSeat: 'Детских «без места»',
+}
+
+const maxTicketsPerGroup = 5
+
+function emptyGroup(): TicketGroup {
+  return { classType: null, coachId: null, seats: [], price: 0 }
+}
+
+function emptyBooking(directionId: string): DirectionBooking {
+  return {
+    directionId,
+    adults: emptyGroup(),
+    children: emptyGroup(),
+    childrenNoSeat: 0,
+    seatsPrice: 0,
+    adultsPrice: 0,
+    childrenPrice: 0,
+  }
+}
+
 function getSeatPrice(coach: CoachWithSeats['coach']): number {
   return coach.price > 0 ? coach.price : coach.bottom_price || coach.top_price
 }
@@ -45,6 +79,7 @@ interface DirectionSectionProps {
   direction: RouteDirection
   reverse?: boolean
   booking: DirectionBooking | null
+  backPath: string
   onChange: (booking: DirectionBooking) => void
 }
 
@@ -52,19 +87,16 @@ function DirectionSection({
   direction,
   reverse,
   booking,
+  backPath,
   onChange,
 }: DirectionSectionProps) {
   const [coaches, setCoaches] = useState<CoachWithSeats[] | null>(null)
   const [hasError, setHasError] = useState(false)
+  const [activeGroup, setActiveGroup] = useState<GroupKey>('adults')
 
-  const ticketsCount: TicketsCount = booking?.ticketsCount ?? {
-    adults: 1,
-    children: 0,
-    childrenNoSeat: 0,
-  }
-  const classType = booking?.classType ?? null
-  const coachId = booking?.coachId ?? null
-  const selectedSeats = booking?.seats ?? []
+  const value = booking ?? emptyBooking(direction._id)
+  const group: TicketGroup =
+    activeGroup === 'childrenNoSeat' ? emptyGroup() : value[activeGroup]
 
   useEffect(() => {
     let cancelled = false
@@ -80,223 +112,336 @@ function DirectionSection({
     }
   }, [direction._id])
 
-  const seatsNeeded = ticketsCount.adults + ticketsCount.children
   const filteredCoaches = (coaches ?? []).filter(
-    (item) => !classType || item.coach.class_type === classType,
+    (item) => !group.classType || item.coach.class_type === group.classType,
   )
   const selectedCoach =
-    filteredCoaches.find((item) => item.coach._id === coachId) ?? null
+    filteredCoaches.find((item) => item.coach._id === group.coachId) ?? null
 
-  function emit(partial: Partial<DirectionBooking>) {
-    const next: DirectionBooking = {
-      directionId: direction._id,
-      ticketsCount,
-      classType,
-      coachId,
-      seats: selectedSeats,
-      seatsPrice: 0,
-      adultsPrice: 0,
-      childrenPrice: 0,
-      ...partial,
-    }
+  function emitGroup(
+    key: 'adults' | 'children',
+    partial: Partial<TicketGroup>,
+  ) {
+    const current = value[key]
+    const next: TicketGroup = { ...current, ...partial }
     const coach = filteredCoaches.find(
       (item) => item.coach._id === next.coachId,
     )
     if (coach) {
-      const seatPrice = getSeatPrice(coach.coach)
-      next.adultsPrice = seatPrice * next.ticketsCount.adults
-      next.childrenPrice =
-        Math.round(seatPrice * childPriceRate) * next.ticketsCount.children
-      next.seatsPrice = next.adultsPrice + next.childrenPrice
+      const rate = key === 'children' ? childPriceRate : 1
+      next.price =
+        next.seats.length * Math.round(getSeatPrice(coach.coach) * rate)
+    } else {
+      next.price = 0
     }
-    onChange(next)
+    const adults = key === 'adults' ? next : value.adults
+    const children = key === 'children' ? next : value.children
+    onChange({
+      directionId: direction._id,
+      adults,
+      children,
+      childrenNoSeat: value.childrenNoSeat,
+      adultsPrice: adults.price,
+      childrenPrice: children.price,
+      seatsPrice: adults.price + children.price,
+    })
   }
 
-  function toggleSeat(index: number) {
-    if (selectedSeats.includes(index)) {
-      emit({ seats: selectedSeats.filter((seat) => seat !== index) })
-    } else if (selectedSeats.length < seatsNeeded) {
-      emit({ seats: [...selectedSeats, index] })
+  function toggleSeat(seatNumber: number) {
+    const exists = group.seats.some((seat) => seat.seatNumber === seatNumber)
+    let seats: SelectedSeat[]
+    if (exists) {
+      seats = group.seats.filter((seat) => seat.seatNumber !== seatNumber)
+    } else {
+      if (group.seats.length >= maxTicketsPerGroup) return
+      seats = [...group.seats, { coachId: group.coachId ?? '', seatNumber }]
     }
+    emitGroup(activeGroup as 'adults' | 'children', { seats })
+  }
+
+  const { from, to } = direction
+  const availableSeats =
+    selectedCoach?.seats.filter((seat) => seat.available) ?? []
+  const topCount = availableSeats.filter((seat) => seat.index % 2 === 0).length
+  const groupKey = activeGroup as 'adults' | 'children'
+
+  const groupValues: Record<GroupKey, number> = {
+    adults: value.adults.seats.length,
+    children: value.children.seats.length,
+    childrenNoSeat: value.childrenNoSeat,
   }
 
   return (
     <section className={styles.directionSection}>
-      <div className={styles.trainSummary}>
+      <div className={styles.headRow}>
         <span className={styles.directionBadge}>
           <ArrowIcon
             className={`${styles.badgeArrow} ${reverse ? styles.badgeArrowReverse : ''}`}
           />
         </span>
-        <div className={styles.trainInfo}>
-          <b>{direction.train.name}</b>
-          <span>
-            {direction.from.city.name} — {direction.to.city.name}
-          </span>
-        </div>
-        <div className={styles.trainTimes}>
-          <b>{formatTime(direction.from.datetime)}</b>
-          <span className={styles.trainDuration}>
-            {formatDuration(direction.duration)}
-          </span>
-          <b>{formatTime(direction.to.datetime)}</b>
-        </div>
-        <Link to="/search" className={styles.changeTrain}>
+        <Link to={backPath} className={styles.changeTrain}>
           Выбрать другой поезд
         </Link>
       </div>
 
-      <div className={styles.block}>
-        <h3 className={styles.blockTitle}>Количество билетов</h3>
-        <div className={styles.counters}>
-          <label className={styles.counterItem}>
-            <span>Взрослых</span>
-            <Counter
-              value={ticketsCount.adults}
-              min={1}
-              max={10}
-              onChange={(adults) =>
-                emit({ ticketsCount: { ...ticketsCount, adults }, seats: [] })
-              }
-            />
-          </label>
-          <label className={styles.counterItem}>
-            <span>Детских</span>
-            <Counter
-              value={ticketsCount.children}
-              min={0}
-              max={10}
-              onChange={(children) =>
-                emit({ ticketsCount: { ...ticketsCount, children }, seats: [] })
-              }
-            />
-          </label>
-          <label className={styles.counterItem}>
-            <span>Детских «без места»</span>
-            <Counter
-              value={ticketsCount.childrenNoSeat}
-              min={0}
-              max={10}
-              onChange={(childrenNoSeat) =>
-                emit({ ticketsCount: { ...ticketsCount, childrenNoSeat } })
-              }
-            />
-          </label>
+      <div className={styles.trainInfo}>
+        <div className={styles.trainRoute}>
+          <span className={styles.trainCircle}>
+            <TrainIcon className={styles.trainIcon} />
+          </span>
+          <span className={styles.routeCities}>
+            {from.city.name} → {to.city.name}
+          </span>
+        </div>
+        <div className={styles.timePoint}>
+          <b className={styles.time}>{formatTime(from.datetime)}</b>
+          <span className={styles.city}>{from.city.name}</span>
+          <span className={styles.station}>
+            {from.railway_station_name} вокзал
+          </span>
+        </div>
+        <ArrowIcon
+          className={`${styles.infoArrow} ${reverse ? styles.infoArrowReverse : ''}`}
+        />
+        <div className={styles.timePoint}>
+          <b className={styles.time}>{formatTime(to.datetime)}</b>
+          <span className={styles.city}>{to.city.name}</span>
+          <span className={styles.station}>
+            {to.railway_station_name} вокзал
+          </span>
+        </div>
+        <div className={styles.tripDuration}>
+          <ClockIcon className={styles.clockIcon} />
+          <span>{formatDurationLong(direction.duration)}</span>
         </div>
       </div>
 
       <div className={styles.block}>
-        <h3 className={styles.blockTitle}>Тип вагона</h3>
-        <div className={styles.classPicker}>
-          {wagonClassOrder.map((wagonClass) => {
-            const Icon = classIcons[wagonClass]
-            const available =
-              (direction.available_seats_info[wagonClass] ?? 0) > 0
-            const isActive = classType === wagonClass
+        <h3 className={styles.blockTitle}>Количество билетов</h3>
+        <div className={styles.ticketBlocks}>
+          {(Object.keys(groupLabels) as GroupKey[]).map((key) => {
+            const isActive = activeGroup === key
             return (
               <button
-                key={wagonClass}
+                key={key}
                 type="button"
-                className={`${styles.classButton} ${isActive ? styles.classActive : ''}`}
-                disabled={!available}
-                onClick={() =>
-                  emit({
-                    classType: isActive ? null : wagonClass,
-                    coachId: null,
-                    seats: [],
-                  })
-                }
+                className={`${styles.ticketBlock} ${isActive ? styles.ticketBlockActive : ''}`}
+                onClick={() => setActiveGroup(key)}
               >
-                <Icon className={styles.classIcon} />
-                <span>{wagonClassLabels[wagonClass]}</span>
+                <span className={styles.ticketField}>
+                  <span>{groupLabels[key]}</span>
+                  <span>– {groupValues[key]}</span>
+                </span>
+                {key === 'adults' && (
+                  <span className={styles.ticketHint}>
+                    Можно добавить ещё {maxTicketsPerGroup - groupValues.adults}{' '}
+                    пассажиров
+                  </span>
+                )}
+                {key === 'children' && groupValues.children > 0 && (
+                  <span className={styles.ticketHint}>
+                    Можно добавить ещё 3 детей до 10 лет. Свое место в вагоне,
+                    как у взрослых, но дешевле в среднем на 50-65%
+                  </span>
+                )}
               </button>
             )
           })}
         </div>
       </div>
 
-      {hasError && <p className={styles.note}>Не удалось загрузить вагоны.</p>}
-      {!coaches && !hasError && <Loader text="Загрузка вагонов" />}
-
-      {coaches && (
+      {activeGroup === 'childrenNoSeat' ? (
         <div className={styles.block}>
-          <div className={styles.wagonNumbers}>
-            <span className={styles.blockTitle}>Вагоны</span>
-            {filteredCoaches.map((item, index) => (
-              <button
-                key={item.coach._id}
-                type="button"
-                className={`${styles.wagonNumber} ${item.coach._id === coachId ? styles.wagonActive : ''}`}
-                onClick={() => emit({ coachId: item.coach._id, seats: [] })}
-              >
-                {index + 1}
-              </button>
-            ))}
-            <span className={styles.wagonHint}>
-              Нумерация вагонов начинается с головы поезда
-            </span>
+          <p className={styles.note}>
+            Детский билет «без места» не требует выбора места в вагоне.
+          </p>
+          <div className={styles.noSeatControls}>
+            <Button
+              variant="secondary"
+              onClick={() =>
+                onChange({
+                  ...value,
+                  childrenNoSeat: Math.max(0, value.childrenNoSeat - 1),
+                })
+              }
+            >
+              −
+            </Button>
+            <span className={styles.noSeatValue}>{value.childrenNoSeat}</span>
+            <Button
+              variant="secondary"
+              onClick={() =>
+                onChange({
+                  ...value,
+                  childrenNoSeat: Math.min(5, value.childrenNoSeat + 1),
+                })
+              }
+            >
+              +
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <>
+          <div className={styles.block}>
+            <h3 className={styles.blockTitle}>Тип вагона</h3>
+            <div className={styles.classGrid}>
+              {wagonClassOrder.map((wagonClass) => {
+                const Icon = classIcons[wagonClass]
+                const available =
+                  (direction.available_seats_info[wagonClass] ?? 0) > 0
+                const isActive = group.classType === wagonClass
+                return (
+                  <button
+                    key={wagonClass}
+                    type="button"
+                    className={`${styles.classButton} ${isActive ? styles.classActive : ''}`}
+                    disabled={!available}
+                    onClick={() =>
+                      emitGroup(groupKey, {
+                        classType: isActive ? null : wagonClass,
+                        coachId: null,
+                        seats: [],
+                      })
+                    }
+                  >
+                    <Icon className={styles.classIcon} />
+                    <span>{wagonClassLabels[wagonClass]}</span>
+                  </button>
+                )
+              })}
+            </div>
           </div>
 
-          {selectedCoach && (
-            <div className={styles.coachPanel}>
-              <div className={styles.coachNumber}>
-                <b>{filteredCoaches.indexOf(selectedCoach) + 1}</b>
-                <span>вагон</span>
-              </div>
-              <div className={styles.coachInfo}>
-                <p>
-                  Мест: <b>{selectedCoach.coach.available_seats}</b>
-                </p>
-                <p>
-                  Стоимость:{' '}
-                  <b>{formatPrice(getSeatPrice(selectedCoach.coach))}</b>
-                </p>
-              </div>
-              <div className={styles.coachServices}>
-                {selectedCoach.coach.have_air_conditioning && (
-                  <ConditionerIcon />
-                )}
-                {selectedCoach.coach.have_wifi && <WiFiIcon />}
-                {selectedCoach.coach.is_linens_included && <BeddingIcon />}
+          {hasError && (
+            <p className={styles.note}>Не удалось загрузить вагоны.</p>
+          )}
+          {!coaches && !hasError && <Loader text="Загрузка вагонов" />}
+
+          {coaches && (
+            <div className={styles.block}>
+              <div className={styles.wagonBar}>
+                <span className={styles.wagonBarLabel}>Вагоны</span>
+                {filteredCoaches.map((item, index) => (
+                  <button
+                    key={item.coach._id}
+                    type="button"
+                    className={`${styles.wagonNumber} ${item.coach._id === group.coachId ? styles.wagonActive : ''}`}
+                    onClick={() =>
+                      emitGroup(groupKey, {
+                        coachId: item.coach._id,
+                        seats: [],
+                      })
+                    }
+                  >
+                    {index + 1}
+                  </button>
+                ))}
+                <span className={styles.wagonHint}>
+                  Нумерация вагонов начинается с головы поезда
+                </span>
               </div>
 
-              <CoachScheme
-                seats={selectedCoach.seats}
-                selected={selectedSeats}
-              />
+              {selectedCoach && (
+                <>
+                  <div className={styles.coachInfo}>
+                    <div className={styles.coachBadge}>
+                      <b>{filteredCoaches.indexOf(selectedCoach) + 1}</b>
+                      <span>вагон</span>
+                    </div>
+                    <div className={styles.coachData}>
+                      <div className={styles.coachColumn}>
+                        <p className={styles.coachColTitle}>
+                          Места {selectedCoach.coach.available_seats}
+                        </p>
+                        <p>Верхние {topCount}</p>
+                        <p>Нижние {availableSeats.length - topCount}</p>
+                      </div>
+                      <div className={styles.coachColumn}>
+                        <p className={styles.coachColTitle}>Стоимость</p>
+                        {selectedCoach.coach.price > 0 ? (
+                          <p>{formatPrice(selectedCoach.coach.price)}</p>
+                        ) : (
+                          <>
+                            <p>{formatPrice(selectedCoach.coach.top_price)}</p>
+                            <p>
+                              {formatPrice(selectedCoach.coach.bottom_price)}
+                            </p>
+                          </>
+                        )}
+                      </div>
+                      <div className={styles.coachColumn}>
+                        <p className={styles.coachColTitle}>Обслуживание ФПК</p>
+                        <div className={styles.services}>
+                          {selectedCoach.coach.have_air_conditioning && (
+                            <Tooltip content="кондиционер">
+                              <span className={styles.serviceIcon}>
+                                <ConditionerIcon />
+                              </span>
+                            </Tooltip>
+                          )}
+                          {selectedCoach.coach.have_wifi && (
+                            <Tooltip content="WI-FI">
+                              <span className={styles.serviceIcon}>
+                                <WiFiIcon />
+                              </span>
+                            </Tooltip>
+                          )}
+                          {selectedCoach.coach.is_linens_included && (
+                            <Tooltip content="бельё">
+                              <span className={styles.serviceIcon}>
+                                <BeddingIcon />
+                              </span>
+                            </Tooltip>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
 
-              <div className={styles.seatPicker}>
-                <p className={styles.note}>
-                  Временный выбор мест (интерактивная схема будет позже). Нужно
-                  мест: {seatsNeeded}, выбрано: {selectedSeats.length}.
-                </p>
-                <div className={styles.seatButtons}>
-                  {selectedCoach.seats
-                    .filter((seat) => seat.available)
-                    .map((seat) => (
-                      <button
-                        key={seat.index}
-                        type="button"
-                        className={`${styles.seatButton} ${
-                          selectedSeats.includes(seat.index)
-                            ? styles.seatButtonActive
-                            : ''
-                        }`}
-                        onClick={() => toggleSeat(seat.index)}
-                      >
-                        {seat.index}
-                      </button>
-                    ))}
-                </div>
-              </div>
+                  <CoachScheme
+                    seats={selectedCoach.seats}
+                    selected={group.seats.map((seat) => seat.seatNumber)}
+                  />
 
-              <p className={styles.directionTotal}>
-                Стоимость: <b>{formatPrice(booking?.seatsPrice ?? 0)}</b>
-              </p>
+                  <div className={styles.seatPicker}>
+                    <p className={styles.note}>
+                      Временный выбор мест (интерактивная схема будет позже).
+                      Выбрано: {group.seats.length} из {maxTicketsPerGroup}.
+                    </p>
+                    <div className={styles.seatButtons}>
+                      {selectedCoach.seats
+                        .filter((seat) => seat.available)
+                        .map((seat) => (
+                          <button
+                            key={seat.index}
+                            type="button"
+                            className={`${styles.seatButton} ${
+                              group.seats.some(
+                                (item) => item.seatNumber === seat.index,
+                              )
+                                ? styles.seatButtonActive
+                                : ''
+                            }`}
+                            onClick={() => toggleSeat(seat.index)}
+                          >
+                            {seat.index}
+                          </button>
+                        ))}
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
           )}
-        </div>
+        </>
       )}
+
+      <div className={styles.block}>
+        <p className={styles.directionTotal}>
+          Стоимость: <b>{formatPrice(value.seatsPrice)}</b>
+        </p>
+      </div>
     </section>
   )
 }
@@ -304,8 +449,17 @@ function DirectionSection({
 export function SeatsPage() {
   useDocumentTitle('Выбор мест')
   const navigate = useNavigate()
-  const { route, departure, setDeparture, arrival, setArrival, setPassengers } =
-    useBooking()
+  const {
+    route,
+    departure,
+    setDeparture,
+    arrival,
+    setArrival,
+    setPassengers,
+    searchFilters,
+    setSearchFilters,
+    lastSearch,
+  } = useBooking()
 
   if (!route) {
     return (
@@ -315,6 +469,9 @@ export function SeatsPage() {
       </div>
     )
   }
+
+  const filters = searchFilters ?? createDefaultFilters(null, null)
+  const backPath = lastSearch ? `/search${lastSearch}` : '/search'
 
   const directions: { direction: RouteDirection; reverse: boolean }[] = [
     { direction: route.departure, reverse: false },
@@ -329,11 +486,7 @@ export function SeatsPage() {
 
   const isComplete = directions.every(({ direction }) => {
     const booking = bookings[direction._id]
-    if (!booking || !booking.coachId) return false
-    return (
-      booking.seats.length ===
-      booking.ticketsCount.adults + booking.ticketsCount.children
-    )
+    return !!booking && booking.adults.seats.length > 0
   })
 
   function handleNext() {
@@ -342,11 +495,11 @@ export function SeatsPage() {
     if (route?.arrival) setArrival(arrival)
 
     const totalSeats =
-      departure.ticketsCount.adults + departure.ticketsCount.children
+      departure.adults.seats.length + departure.children.seats.length
     setPassengers(
       Array.from({ length: totalSeats }, (_, index) => ({
         id: `passenger-${index + 1}`,
-        type: index < departure.ticketsCount.adults ? 'adult' : 'child',
+        type: index < departure.adults.seats.length ? 'adult' : 'child',
         lastName: '',
         firstName: '',
         patronymic: '',
@@ -354,7 +507,7 @@ export function SeatsPage() {
         birthday: null,
         limitedMobility: false,
         documentType:
-          index < departure.ticketsCount.adults ? 'passport' : 'birth_cert',
+          index < departure.adults.seats.length ? 'passport' : 'birth_cert',
         docSeries: '',
         docNumber: '',
         confirmed: false,
@@ -365,6 +518,10 @@ export function SeatsPage() {
 
   return (
     <div className={`container ${styles.content}`}>
+      <aside className={styles.side}>
+        <FiltersSidebar value={filters} onChange={setSearchFilters} />
+        <LastTickets />
+      </aside>
       <div className={styles.main}>
         <h2 className={styles.title}>Выбор мест</h2>
         {directions.map(({ direction, reverse }) => (
@@ -373,6 +530,7 @@ export function SeatsPage() {
             direction={direction}
             reverse={reverse}
             booking={bookings[direction._id]}
+            backPath={backPath}
             onChange={(next) =>
               direction._id === route.departure._id
                 ? setDeparture(next)
@@ -386,9 +544,6 @@ export function SeatsPage() {
           </Button>
         </div>
       </div>
-      <aside className={styles.side}>
-        <LastTickets />
-      </aside>
     </div>
   )
 }

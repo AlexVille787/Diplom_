@@ -1,5 +1,5 @@
-import type { RoutesParams, WagonClass } from '../../types/api'
-import { toApiDate } from '../../utils/format'
+import type { RoutesParams, WagonClass } from '../types/api'
+import { toApiDate } from './format'
 
 export interface HourRange {
   from: number | null
