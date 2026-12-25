@@ -180,7 +180,7 @@ function DirectionSection({
           />
         </span>
         <Link to={backPath} className={styles.changeTrain}>
-          Выбрать другой поезд
+          <span className={styles.changeTrainText}>Выбрать другой поезд</span>
         </Link>
       </div>
 
