@@ -1,6 +1,7 @@
 .card {
   background-color: var(--color-white);
-  box-shadow: var(--shadow-dropdown);
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius);
 }
 
 .header {
@@ -11,27 +12,22 @@
   border-bottom: 1px solid var(--color-border);
 }
 
-.headerLabel {
+.headerLeft {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-size: 18px;
+}
+
+.headerTitle {
+  margin: 0;
+  font-size: 20px;
   font-weight: 500;
-}
-
-.statusIcon {
-  width: 24px;
-  height: 24px;
-  color: var(--color-border-dark);
-}
-
-.statusDone {
-  color: var(--color-primary);
+  color: var(--color-text);
 }
 
 .collapseButton {
   display: inline-flex;
-  padding: 4px;
+  padding: 0;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -39,14 +35,35 @@
 }
 
 .collapseIcon {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
+}
+
+.removeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--color-border-dark);
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.removeButton:hover {
+  color: var(--color-error);
 }
 
 .body {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
   padding: 24px;
 }
 
@@ -64,6 +81,25 @@
   min-width: 160px;
 }
 
+.typeField {
+  flex: none;
+  width: 33.333%;
+  max-width: 280px;
+  min-width: 0;
+}
+
+.genderField {
+  flex: none;
+  width: 150px;
+  min-width: 0;
+}
+
+.birthdayField {
+  flex: none;
+  width: 220px;
+  min-width: 0;
+}
+
 .label {
   font-size: 13px;
   color: var(--color-text-muted);
@@ -71,7 +107,9 @@
 
 .input {
   width: 100%;
-  padding: 10px 12px;
+  height: 40px;
+  padding: 8px 12px;
+  box-sizing: border-box;
   border: 1px solid var(--color-border-dark);
   border-radius: var(--radius);
   font-family: inherit;
@@ -90,8 +128,8 @@
 }
 
 .genderButton {
-  width: 56px;
-  padding: 10px 0;
+  width: 75px;
+  height: 40px;
   border: 1px solid var(--color-border-dark);
   background-color: var(--color-white);
   font-family: inherit;
@@ -111,13 +149,13 @@
 .genderActive {
   background-color: var(--color-primary);
   border-color: var(--color-primary);
-  color: var(--color-white);
+  color: var(--color-dark);
 }
 
 .checkbox {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-size: 14px;
   color: var(--color-text-muted);
   cursor: pointer;
@@ -125,8 +163,14 @@
 
 .checkbox input {
   accent-color: var(--color-primary);
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
+}
+
+.separator {
+  margin: 0;
+  border: none;
+  border-top: 1px solid var(--color-border);
 }
 
 .errorBlock {

@@ -3,7 +3,6 @@ import type { PassengerData } from '../../types/booking'
 import { validatePassenger } from '../../utils/validatePassenger'
 import { Button } from '../../components/Button/Button'
 import { DateInput } from '../../components/DateInput/DateInput'
-import CircleCheckIcon from '../../assets/icons/CircleCheck.svg?react'
 import CircleMinusIcon from '../../assets/icons/CircleMinus.svg?react'
 import styles from './PassengerCard.module.css'
 
@@ -11,6 +10,7 @@ interface PassengerCardProps {
   passenger: PassengerData
   index: number
   onChange: (passenger: PassengerData) => void
+  onRemove: () => void
   showErrors?: boolean
 }
 
@@ -18,6 +18,7 @@ export function PassengerCard({
   passenger,
   index,
   onChange,
+  onRemove,
   showErrors = false,
 }: PassengerCardProps) {
   const [touched, setTouched] = useState(false)
@@ -41,27 +42,31 @@ export function PassengerCard({
   return (
     <section className={styles.card}>
       <header className={styles.header}>
-        <span className={styles.headerLabel}>
-          <CircleCheckIcon
-            className={`${styles.statusIcon} ${passenger.confirmed ? styles.statusDone : ''}`}
-          />
-          Пассажир {index + 1}
-        </span>
+        <div className={styles.headerLeft}>
+          <button
+            type="button"
+            className={styles.collapseButton}
+            onClick={() => setCollapsed((value) => !value)}
+            aria-label={collapsed ? 'Развернуть' : 'Свернуть'}
+          >
+            <CircleMinusIcon className={styles.collapseIcon} />
+          </button>
+          <h3 className={styles.headerTitle}>Пассажир {index + 1}</h3>
+        </div>
         <button
           type="button"
-          className={styles.collapseButton}
-          onClick={() => setCollapsed((value) => !value)}
-          aria-label={collapsed ? 'Развернуть' : 'Свернуть'}
+          className={styles.removeButton}
+          onClick={onRemove}
+          aria-label="Удалить пассажира"
         >
-          <CircleMinusIcon className={styles.collapseIcon} />
+          ×
         </button>
       </header>
 
       {!collapsed && (
         <div className={styles.body}>
           <div className={styles.row}>
-            <label className={styles.field}>
-              <span className={styles.label}>Тип пассажира</span>
+            <div className={`${styles.field} ${styles.typeField}`}>
               <select
                 className={styles.input}
                 value={passenger.type}
@@ -78,7 +83,7 @@ export function PassengerCard({
                 <option value="adult">Взрослый</option>
                 <option value="child">Детский</option>
               </select>
-            </label>
+            </div>
           </div>
 
           <div className={styles.row}>
@@ -109,7 +114,7 @@ export function PassengerCard({
           </div>
 
           <div className={styles.row}>
-            <div className={styles.field}>
+            <div className={`${styles.field} ${styles.genderField}`}>
               <span className={styles.label}>Пол</span>
               <div className={styles.genderToggle}>
                 <button
@@ -128,12 +133,13 @@ export function PassengerCard({
                 </button>
               </div>
             </div>
-            <div className={styles.field}>
+            <div className={`${styles.field} ${styles.birthdayField}`}>
               <span className={styles.label}>Дата рождения</span>
               <DateInput
                 value={passenger.birthday}
                 onChange={(birthday) => patch({ birthday })}
                 placeholder="ДД/ММ/ГГ"
+                showIcon={false}
               />
             </div>
           </div>
@@ -148,6 +154,8 @@ export function PassengerCard({
             />
             ограниченная подвижность
           </label>
+
+          <hr className={styles.separator} />
 
           <div className={styles.row}>
             <label className={styles.field}>
@@ -171,7 +179,7 @@ export function PassengerCard({
                 <span className={styles.label}>Серия</span>
                 <input
                   className={styles.input}
-                  placeholder="0000"
+                  placeholder="_ _ _ _"
                   value={passenger.docSeries}
                   onChange={(event) => patch({ docSeries: event.target.value })}
                 />
@@ -183,7 +191,7 @@ export function PassengerCard({
                 className={styles.input}
                 placeholder={
                   passenger.documentType === 'passport'
-                    ? '000000'
+                    ? '_ _ _ _ _ _'
                     : 'VIII-ЫП-123456'
                 }
                 value={passenger.docNumber}

@@ -189,26 +189,31 @@ function DirectionSection({
           <span className={styles.trainCircle}>
             <TrainIcon className={styles.trainIcon} />
           </span>
-          <span className={styles.routeCities}>
-            {from.city.name} → {to.city.name}
+          <span className={styles.routeText}>
+            <b className={styles.trainName}>{direction.train.name}</b>
+            <span className={styles.routeCities}>
+              {from.city.name} → {to.city.name}
+            </span>
           </span>
         </div>
-        <div className={styles.timePoint}>
-          <b className={styles.time}>{formatTime(from.datetime)}</b>
-          <span className={styles.city}>{from.city.name}</span>
-          <span className={styles.station}>
-            {from.railway_station_name} вокзал
-          </span>
-        </div>
-        <ArrowIcon
-          className={`${styles.infoArrow} ${reverse ? styles.infoArrowReverse : ''}`}
-        />
-        <div className={styles.timePoint}>
-          <b className={styles.time}>{formatTime(to.datetime)}</b>
-          <span className={styles.city}>{to.city.name}</span>
-          <span className={styles.station}>
-            {to.railway_station_name} вокзал
-          </span>
+        <div className={styles.tripPoints}>
+          <div className={styles.timePoint}>
+            <b className={styles.time}>{formatTime(from.datetime)}</b>
+            <span className={styles.city}>{from.city.name}</span>
+            <span className={styles.station}>
+              {from.railway_station_name} вокзал
+            </span>
+          </div>
+          <ArrowIcon
+            className={`${styles.infoArrow} ${reverse ? styles.infoArrowReverse : ''}`}
+          />
+          <div className={styles.timePoint}>
+            <b className={styles.time}>{formatTime(to.datetime)}</b>
+            <span className={styles.city}>{to.city.name}</span>
+            <span className={styles.station}>
+              {to.railway_station_name} вокзал
+            </span>
+          </div>
         </div>
         <div className={styles.tripDuration}>
           <ClockIcon className={styles.clockIcon} />

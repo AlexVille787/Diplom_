@@ -27,6 +27,10 @@ export function PassengersPage() {
     setPassengers(passengers.map((item, i) => (i === index ? next : item)))
   }
 
+  function removePassenger(index: number) {
+    setPassengers(passengers.filter((_, i) => i !== index))
+  }
+
   function handleNext() {
     const validated = passengers.map((passenger) => ({
       ...passenger,
@@ -57,6 +61,7 @@ export function PassengersPage() {
               passenger={passenger}
               index={index}
               onChange={(next) => updatePassenger(index, next)}
+              onRemove={() => removePassenger(index)}
               showErrors={attempted && !passenger.confirmed}
             />
           ))}

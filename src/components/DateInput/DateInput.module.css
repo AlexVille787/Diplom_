@@ -39,6 +39,39 @@
   color: var(--color-border-dark);
 }
 
+.clear {
+  position: absolute;
+  top: 50%;
+  right: 46px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--color-border-dark);
+  cursor: pointer;
+  transition:
+    color var(--transition),
+    background-color var(--transition);
+}
+
+.noIcon .clear {
+  right: 12px;
+}
+
+.clear:hover {
+  color: var(--color-white);
+  background-color: var(--color-primary);
+}
+
 .dropdown {
   position: absolute;
   top: calc(100% + 8px);
