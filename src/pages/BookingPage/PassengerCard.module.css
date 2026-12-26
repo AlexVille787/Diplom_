@@ -1,7 +1,14 @@
 .card {
+  width: 960px;
+  max-width: 100%;
+  min-height: 830px;
   background-color: var(--color-white);
   border: 1px solid var(--color-border-dark);
   border-radius: var(--radius);
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
 }
 
 .header {
@@ -61,10 +68,12 @@
 }
 
 .body {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 16px;
   padding: 24px;
+  box-sizing: border-box;
 }
 
 .row {
@@ -185,6 +194,7 @@
 }
 
 .cardActions {
+  margin-top: auto;
   display: flex;
   justify-content: flex-end;
 }
